@@ -1,0 +1,41 @@
+Bruteforce
+----------
+public String convert(String s, int numRows) {
+    if (numRows == 1) return s;
+    char[][] grid = new char[numRows][s.length()];
+    int r = 0, col = 0, step = 1;
+
+    for (char c : s.toCharArray()) {
+        grid[r][col] = c;
+        if (r == 0) step = 1;
+        else if (r == numRows - 1) step = -1;
+        r += step;
+        if (step == -1) col++; // move right while going up
+    }
+
+    StringBuilder result = new StringBuilder();
+    for (char[] row : grid)
+        for (char c : row)
+            if (c != 0) result.append(c);
+    return result.toString();
+}
+
+Optimised
+---------
+public String convert(String s, int numRows) {
+    if (numRows == 1) return s;
+    StringBuilder[] rows = new StringBuilder[numRows];
+    for (int i = 0; i < numRows; i++) rows[i] = new StringBuilder();
+
+    int r = 0, step = 1;
+    for (char c : s.toCharArray()) {
+        rows[r].append(c);
+        if (r == 0) step = 1;
+        else if (r == numRows - 1) step = -1;
+        r += step;
+    }
+
+    StringBuilder result = new StringBuilder();
+    for (StringBuilder row : rows) result.append(row);
+    return result.toString();
+}

@@ -1,0 +1,38 @@
+Bruteforce
+----------
+public List<String> letterCombinations(String digits) {
+    if (digits.isEmpty()) return new ArrayList<>();
+    List<String> result = new ArrayList<>(List.of(""));
+
+    for (char d : digits.toCharArray()) {
+        List<String> next = new ArrayList<>();
+        for (String prefix : result)
+            for (char c : MAP[d - '0'].toCharArray())
+                next.add(prefix + c);
+        result = next;
+    }
+    return result;
+}
+
+Optimised
+---------
+private static final String[] MAP =
+        {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+
+public List<String> letterCombinations(String digits) {
+    List<String> result = new ArrayList<>();
+    if (!digits.isEmpty()) backtrack(digits, 0, new StringBuilder(), result);
+    return result;
+}
+
+private void backtrack(String digits, int i, StringBuilder sb, List<String> result) {
+    if (i == digits.length()) {
+        result.add(sb.toString());
+        return;
+    }
+    for (char c : MAP[digits.charAt(i) - '0'].toCharArray()) {
+        sb.append(c);
+        backtrack(digits, i + 1, sb, result);
+        sb.deleteCharAt(i);
+    }
+}

@@ -1,0 +1,40 @@
+Bruteforce
+----------
+public String longestPalindrome(String s) {
+    int start = 0, best = 0;
+    for (int i = 0; i < s.length(); i++)
+        for (int j = i; j < s.length(); j++)
+            if (j - i + 1 > best && isPalindrome(s, i, j)) {
+                start = i;
+                best = j - i + 1;
+            }
+    return s.substring(start, start + best);
+}
+
+private boolean isPalindrome(String s, int i, int j) {
+    while (i < j)
+        if (s.charAt(i++) != s.charAt(j--)) return false;
+    return true;
+}
+
+Optimised
+---------
+public String longestPalindrome(String s) {
+    int start = 0, best = 0;
+    for (int c = 0; c < s.length(); c++) {
+        int len = Math.max(expand(s, c, c), expand(s, c, c + 1));
+        if (len > best) {
+            best = len;
+            start = c - (len - 1) / 2;
+        }
+    }
+    return s.substring(start, start + best);
+}
+
+private int expand(String s, int l, int r) {
+    while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) {
+        l--;
+        r++;
+    }
+    return r - l - 1;
+}
